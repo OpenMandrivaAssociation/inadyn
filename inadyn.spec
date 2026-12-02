@@ -3,10 +3,10 @@
 Summary: A client to update host entries on DynDNS like services
 Name:    inadyn
 Version: 1.98.0
-Release: 6
+Release: 7
 License: GPL
 Group:   System/Configuration/Networking
-URL:     https://inadyn.ina-tech.net/
+URL:     https://github.com/troglobit/inadyn
 Source0: http://inadyn.ina-tech.net/inadyn.v1.96.2.zip
 Source1: inadyn.conf
 Source2: inadyn.service
