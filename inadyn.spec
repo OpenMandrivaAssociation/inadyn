@@ -26,8 +26,11 @@ HTTPS uses GnuTLS. New providers include Porkbun and domene.shop, and
 Cloudflare round-robin records.
 
 %prep -a
-# Nettle 4 removed the umbrella header nettle/sha.h.
+# Nettle 4 dropped nettle/sha.h and the length argument of the digest calls.
 sed -i 's|<nettle/sha.h>|<nettle/sha1.h>|' src/gnutls_hash.c
+sed -i -e 's|md5_digest(&ctx, MD5_DIGEST_SIZE, output)|md5_digest(\&ctx, output)|' \
+	-e 's|sha1_digest(&ctx, SHA1_DIGEST_SIZE, output)|sha1_digest(\&ctx, output)|' \
+	src/gnutls_hash.c
 
 %install -a
 install -D -m 600 examples/inadyn.conf %{buildroot}%{_sysconfdir}/inadyn.conf
