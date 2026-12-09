@@ -37,6 +37,7 @@ install -D -m 600 examples/inadyn.conf %{buildroot}%{_sysconfdir}/inadyn.conf
 
 %files
 %doc README.md COPYING ChangeLog.md
+%{_defaultdocdir}/%{name}/examples
 %{_sbindir}/inadyn
 %{_unitdir}/inadyn.service
 %attr(600,root,root) %config(noreplace) %{_sysconfdir}/inadyn.conf
