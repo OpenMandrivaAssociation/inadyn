@@ -25,6 +25,10 @@ libconfuse format and is not compatible with the 1.x inadyn.conf.
 HTTPS uses GnuTLS. New providers include Porkbun and domene.shop, and
 Cloudflare round-robin records.
 
+%prep -a
+# Nettle 4 removed the umbrella header nettle/sha.h.
+sed -i 's|<nettle/sha.h>|<nettle/sha1.h>|' src/gnutls_hash.c
+
 %install -a
 install -D -m 600 examples/inadyn.conf %{buildroot}%{_sysconfdir}/inadyn.conf
 
