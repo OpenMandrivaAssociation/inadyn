@@ -1,59 +1,37 @@
 %define debug_package %{nil}
 
-Summary: A client to update host entries on DynDNS like services
-Name:    inadyn
-Version: 1.98.0
-Release: 7
-License: GPL
-Group:   System/Configuration/Networking
-URL:     https://github.com/troglobit/inadyn
-Source0: http://inadyn.ina-tech.net/inadyn.v1.96.2.zip
-Source1: inadyn.conf
-Source2: inadyn.service
-Requires(preun):rpm-helper
-Requires(post): rpm-helper
+Summary:	A client to update host entries on DynDNS-like services
+Name:		inadyn
+Version:	2.13.0
+Release:	1
+License:	GPLv2+
+Group:		System/Configuration/Networking
+URL:		https://github.com/troglobit/inadyn
+Source0:	https://github.com/troglobit/inadyn/releases/download/v%{version}/inadyn-%{version}.tar.gz
 
+BuildSystem:	autotools
 BuildRequires:	make
+BuildRequires:	pkgconfig(libconfuse)
+BuildRequires:	pkgconfig(gnutls)
+BuildRequires:	pkgconfig(nettle)
+BuildRequires:	pkgconfig(systemd)
+
 %description
-INADYN is a dynamic DNS client. That is, it maintains the IP address of a
-host name. It periodically checks whether the IP address stored by the DNS
-server is the real current address of the machine that is running INADYN.
+INADYN is a dynamic DNS client. It keeps the address published for a
+hostname in sync with the machine it runs on.
 
-%prep
-%setup -q -n inadyn
+2.13.0 is the last In-a-Dyn release. The configuration file is the v2
+libconfuse format and is not compatible with the 1.x inadyn.conf.
+HTTPS uses GnuTLS. New providers include Porkbun and domene.shop, and
+Cloudflare round-robin records.
 
-%build
-make clean
-make
-
-%install
-mkdir -p %{buildroot}%{_sbindir}
-mkdir -p %{buildroot}%{_sysconfdir}
-mkdir -p %{buildroot}%{_unitdir}
-mkdir -p %{buildroot}%{_mandir}/{man8,man5}
-
-install -m 0755 -p bin/linux/inadyn %{buildroot}%{_sbindir}/
-install -m 0644 -p man/inadyn.8 %{buildroot}%{_mandir}/man8/
-install -m 0644 -p man/inadyn.conf.5 %{buildroot}%{_mandir}/man5/
-install -m 0600 -p %{SOURCE1} %{buildroot}%{_sysconfdir}/
-install -m 0755 -p %{SOURCE2} %{buildroot}%{_unitdir}/inadyn.service
-
-%clean
-
-%post
-%systemd_post %{name}.service
-
-%preun
-%systemd_preun %{name}.service
-
-%postun
-%systemd_postun_with_restart %{name}.service
+%install -a
+install -D -m 600 examples/inadyn.conf %{buildroot}%{_sysconfdir}/inadyn.conf
 
 %files
-%doc readme.html
+%doc README.md COPYING ChangeLog.md
 %{_sbindir}/inadyn
+%{_unitdir}/inadyn.service
 %attr(600,root,root) %config(noreplace) %{_sysconfdir}/inadyn.conf
-%{_unitdir}/inadyn*
-%defattr(-,root,man)
-%{_mandir}/man5/inadyn.conf.*
-%{_mandir}/man8/inadyn.*
+%{_mandir}/man5/inadyn.conf.5*
+%{_mandir}/man8/inadyn.8*
